@@ -1,62 +1,93 @@
-# GHLearning-EasyQuartz
-[![GitHub Actions GHLearning-EasyQuartz](https://github.com/gordon-hung/GHLearning-EasyQuartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/GHLearning-EasyQuartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/GHLearning-EasyQuartz)
+# ghlearning-easyquartz
 
-Quartz.NET 是一個開源的計劃任務排程庫，主要用來在 .NET 應用程式中安排和執行定時任務。它提供了強大且靈活的功能，讓開發者可以設定任務的執行時間、重複頻率、優先順序等等，廣泛應用於需要定時執行任務的場景。
+[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz)
 
-### Quartz.NET 的功能包括：
-1. **簡單的排程與觸發器（Triggers）**：可以設定任務的執行時間，像是每天、每週、每月等。
-2. **複雜的排程（Cron 表達式）**：支援 Cron 表達式來設定更靈活和精細的排程。
-3. **並發處理**：支援多個任務並行執行，並能夠控制執行任務的數量。
-4. **持久性（Persistence）**：支持任務狀態的持久化，避免應用程式重啟後丟失任務狀態。
-5. **分布式排程**：可以在多個服務之間共享和調度任務，適合於微服務架構中使用。
+**English** | [繁體中文](README.zh-TW.md)
 
-### 使用契機
-1. **定期執行的任務**：例如，每天需要自動備份數據、每週發送報表、每月統計數據等。這些任務可以通過 Quartz.NET 來實現定時調度，減少手動執行的需要。
-2. **異步任務的排程**：在有些場景下，可能需要將一些耗時的操作（如數據處理、文件上傳等）異步執行，這時可以使用 Quartz.NET 來排程這些操作。
-3. **分布式排程**：如果你的應用程式是分布式架構，Quartz.NET 支援在多個節點間協調任務執行，避免重複執行。
-4. **擴展與彈性需求**：需要高度可配置的排程邏輯，像是複雜的 Cron 表達式，或者需要調度不同頻率的任務時，Quartz.NET 提供了足夠的彈性來滿足這些需求。
+**Quartz.NET** is an open-source job scheduling library for .NET applications. It lets developers configure when jobs run, how often they repeat, their priority and more, and is widely used wherever work must run on a schedule.
 
-### 如何使用：
-1. **安裝 NuGet 套件**：
-   在專案中安裝 Quartz.NET 套件：
+This repository contains one small ASP.NET Core app per Quartz.NET feature, hosted with `Quartz.AspNetCore`. Quartz is pinned to **3.x**.
+
+## Samples
+
+| Project | Demonstrates |
+|---|---|
+| `GHLearning.EasyQuartz.AppSimpleSchedule` | Simple trigger that repeats every second |
+| `GHLearning.EasyQuartz.AppCronSchedule` | Cron trigger |
+| `GHLearning.EasyQuartz.AppDisallowConcurrentExecution` | `[DisallowConcurrentExecution]` to stop overlapping runs of the same job |
+| `GHLearning.EasyQuartz.AppCrystalQuartz` | The CrystalQuartz web dashboard |
+| `GHLearning.EasyQuartz.AppOpenTelemetry` | Tracing jobs with OpenTelemetry |
+| `GHLearning.EasyQuartz.AppSentry` | Reporting job exceptions to Sentry |
+
+## Features of Quartz.NET
+
+1. **Simple schedules and triggers** - run jobs daily, weekly, monthly, and so on.
+2. **Complex schedules (cron expressions)** - flexible, fine-grained schedules.
+3. **Concurrency** - run multiple jobs in parallel and control how many run at once.
+4. **Persistence** - persist job state so it survives application restarts.
+5. **Distributed scheduling** - share and coordinate jobs across services, a good fit for microservices.
+
+## When to use it
+
+1. **Recurring work** - daily backups, weekly reports, monthly statistics, without manual execution.
+2. **Scheduling asynchronous work** - run time-consuming operations (data processing, file uploads) in the background.
+3. **Distributed scheduling** - coordinate execution across nodes and avoid duplicate runs.
+4. **Flexible scheduling** - complex cron expressions or many jobs with different frequencies.
+
+## How to use it
+
+1. **Install the NuGet package**
+   ```shell
+   dotnet add package Quartz
    ```
-   Install-Package Quartz
-   ```
 
-2. **定義 Job 類別**：
-   在 Quartz.NET 中，定時執行的任務稱為 `Job`。你可以創建一個類來實現 `IJob` 接口，並定義你需要執行的業務邏輯。
+2. **Define a job** - a scheduled task in Quartz.NET is a class that implements `IJob`:
    ```csharp
    public class MyJob : IJob
    {
        public Task Execute(IJobExecutionContext context)
        {
-           // 在這裡執行你需要的業務邏輯
-           Console.WriteLine("任務執行中...");
+           // business logic goes here
+           Console.WriteLine("Job running...");
            return Task.CompletedTask;
        }
    }
    ```
 
-3. **設置排程與觸發器**：
-   接下來，創建一個 `Scheduler` 並設置排程與觸發器：
+3. **Create a scheduler and trigger**
    ```csharp
    var schedulerFactory = new StdSchedulerFactory();
    var scheduler = await schedulerFactory.GetScheduler();
-   
+
    var job = JobBuilder.Create<MyJob>()
                        .WithIdentity("myJob", "group1")
                        .Build();
-   
+
    var trigger = TriggerBuilder.Create()
                                .WithIdentity("myTrigger", "group1")
                                .StartNow()
                                .WithSimpleSchedule(x => x.WithIntervalInSeconds(60).RepeatForever())
                                .Build();
-   
+
    await scheduler.ScheduleJob(job, trigger);
    await scheduler.Start();
    ```
 
-這樣，`MyJob` 就會每60秒執行一次。
+   `MyJob` now runs every 60 seconds. In ASP.NET Core, the samples register jobs with `services.AddQuartz(...)` and `services.AddQuartzHostedService()` instead.
 
-總結來說，Quartz.NET 是一個非常強大的工具，能夠幫助你在 .NET 應用中輕鬆地管理和執行定時任務。如果你的應用程式中需要處理定時執行的工作或排程任務，使用 Quartz.NET 會是很好的選擇。
+## Getting started
+
+Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+dotnet build
+dotnet run --project src/GHLearning.EasyQuartz.AppCronSchedule
+```
+
+## Summary
+
+Quartz.NET is a powerful tool for managing and running scheduled work in .NET. If your application needs timed or scheduled jobs, it is a great choice.
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.

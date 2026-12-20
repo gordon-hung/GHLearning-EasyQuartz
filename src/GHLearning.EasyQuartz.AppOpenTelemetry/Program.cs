@@ -41,7 +41,7 @@ builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete
 //Learn more about configuring OpenTelemetry at https://learn.microsoft.com/zh-tw/dotnet/core/diagnostics/observability-with-otel
 builder.Services.AddOpenTelemetry()
 	.ConfigureResource(resource => resource
-	.AddService("EasyQuartz-AppOpenTelemetry"))
+	.AddService("ghlearning-easyquartz-appopentelemetry"))
 	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri("http://127.0.0.1:4317"))
 	.WithMetrics(metrics => metrics
 		.AddMeter("GHLearning.")

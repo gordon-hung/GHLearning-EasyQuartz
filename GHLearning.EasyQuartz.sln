@@ -17,6 +17,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartz.AppOp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartz.AppCrystalQuartz", "src\GHLearning.EasyQuartz.AppCrystalQuartz\GHLearning.EasyQuartz.AppCrystalQuartz.csproj", "{C6CD1807-4AC1-4888-AF2E-28BDF1AB42F0}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartz.AppTests", "tests\GHLearning.EasyQuartz.AppTests\GHLearning.EasyQuartz.AppTests.csproj", "{1CF472D7-09C0-477A-AD22-D55652D0616B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,6 +51,10 @@ Global
 		{C6CD1807-4AC1-4888-AF2E-28BDF1AB42F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C6CD1807-4AC1-4888-AF2E-28BDF1AB42F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C6CD1807-4AC1-4888-AF2E-28BDF1AB42F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CF472D7-09C0-477A-AD22-D55652D0616B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CF472D7-09C0-477A-AD22-D55652D0616B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CF472D7-09C0-477A-AD22-D55652D0616B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CF472D7-09C0-477A-AD22-D55652D0616B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -58,6 +66,7 @@ Global
 		{53F0B19A-2002-43BF-9442-AA187AA823F7} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{7CFA1A71-584C-4B94-94C2-A7C7B2A9B05F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{C6CD1807-4AC1-4888-AF2E-28BDF1AB42F0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{1CF472D7-09C0-477A-AD22-D55652D0616B} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FF61626D-677B-4DBC-948D-39A04A81780B}

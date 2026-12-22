@@ -1,6 +1,6 @@
 # ghlearning-easyquartz
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz)
+[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easyquartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easyquartz)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -81,8 +81,11 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.EasyQuartz.AppCronSchedule
 ```
+
+The tests need no external service: they inspect the configured schedules without starting the scheduler, and Seq, Sentry and the OpenTelemetry exporters are turned off.
 
 ## Summary
 

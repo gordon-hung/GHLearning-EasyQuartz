@@ -1,6 +1,6 @@
 # ghlearning-easyquartz
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz)
+[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easyquartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easyquartz)
 
 [English](README.md) | **繁體中文**
 
@@ -81,8 +81,11 @@
 
 ```bash
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.EasyQuartz.AppCronSchedule
 ```
+
+執行測試不需要外部服務：測試只檢查排程設定而不啟動排程器，並停用 Seq、Sentry 與 OpenTelemetry 匯出。
 
 ## 總結
 

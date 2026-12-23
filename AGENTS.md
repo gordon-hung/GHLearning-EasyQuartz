@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-easyquartz**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-quartz-sample**.
 
 ## Read the README first
 
@@ -15,18 +15,18 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-easyquartz`
-- Solution: `GHLearning.EasyQuartz.sln`
+- GitHub: `gordon-hung/ghlearning-quartz-sample`
+- Solution: `GHLearning.QuartzSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.EasyQuartz.AppCronSchedule/GHLearning.EasyQuartz.AppCronSchedule.csproj` (web)
-  - `src/GHLearning.EasyQuartz.AppCrystalQuartz/GHLearning.EasyQuartz.AppCrystalQuartz.csproj` (web)
-  - `src/GHLearning.EasyQuartz.AppDisallowConcurrentExecution/GHLearning.EasyQuartz.AppDisallowConcurrentExecution.csproj` (web)
-  - `src/GHLearning.EasyQuartz.AppOpenTelemetry/GHLearning.EasyQuartz.AppOpenTelemetry.csproj` (web)
-  - `src/GHLearning.EasyQuartz.AppSentry/GHLearning.EasyQuartz.AppSentry.csproj` (web)
-  - `src/GHLearning.EasyQuartz.AppSimpleSchedule/GHLearning.EasyQuartz.AppSimpleSchedule.csproj` (web)
-  - `tests/GHLearning.EasyQuartz.AppTests/GHLearning.EasyQuartz.AppTests.csproj` (tests)
+  - `src/GHLearning.QuartzSample.AppCronSchedule/GHLearning.QuartzSample.AppCronSchedule.csproj` (web)
+  - `src/GHLearning.QuartzSample.AppCrystalQuartz/GHLearning.QuartzSample.AppCrystalQuartz.csproj` (web)
+  - `src/GHLearning.QuartzSample.AppDisallowConcurrentExecution/GHLearning.QuartzSample.AppDisallowConcurrentExecution.csproj` (web)
+  - `src/GHLearning.QuartzSample.AppOpenTelemetry/GHLearning.QuartzSample.AppOpenTelemetry.csproj` (web)
+  - `src/GHLearning.QuartzSample.AppSentry/GHLearning.QuartzSample.AppSentry.csproj` (web)
+  - `src/GHLearning.QuartzSample.AppSimpleSchedule/GHLearning.QuartzSample.AppSimpleSchedule.csproj` (web)
+  - `tests/GHLearning.QuartzSample.AppTests/GHLearning.QuartzSample.AppTests.csproj` (tests)
 
 ## Build and test
 

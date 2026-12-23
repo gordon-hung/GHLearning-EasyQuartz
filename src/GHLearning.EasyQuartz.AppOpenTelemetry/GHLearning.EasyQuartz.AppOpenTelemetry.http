@@ -1,6 +1,0 @@
-@GHLearning.EasyQuartz.AppOpenTelemetry_HostAddress = http://localhost:5096
-
-GET {{GHLearning.EasyQuartz.AppOpenTelemetry_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

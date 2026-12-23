@@ -1,6 +1,6 @@
-# ghlearning-easyquartz
+# ghlearning-quartz-sample
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyquartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartz) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easyquartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easyquartz)
+[![GitHub Actions](https://github.com/gordon-hung/ghlearning-quartz-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-quartz-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-quartz-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-quartz-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-quartz-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -12,12 +12,12 @@
 
 | 專案 | 示範內容 |
 |---|---|
-| `GHLearning.EasyQuartz.AppSimpleSchedule` | 每秒重複的 Simple trigger |
-| `GHLearning.EasyQuartz.AppCronSchedule` | Cron trigger |
-| `GHLearning.EasyQuartz.AppDisallowConcurrentExecution` | 以 `[DisallowConcurrentExecution]` 避免同一個 Job 重疊執行 |
-| `GHLearning.EasyQuartz.AppCrystalQuartz` | CrystalQuartz 網頁儀表板 |
-| `GHLearning.EasyQuartz.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Job |
-| `GHLearning.EasyQuartz.AppSentry` | 將 Job 例外回報至 Sentry |
+| `GHLearning.QuartzSample.AppSimpleSchedule` | 每秒重複的 Simple trigger |
+| `GHLearning.QuartzSample.AppCronSchedule` | Cron trigger |
+| `GHLearning.QuartzSample.AppDisallowConcurrentExecution` | 以 `[DisallowConcurrentExecution]` 避免同一個 Job 重疊執行 |
+| `GHLearning.QuartzSample.AppCrystalQuartz` | CrystalQuartz 網頁儀表板 |
+| `GHLearning.QuartzSample.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Job |
+| `GHLearning.QuartzSample.AppSentry` | 將 Job 例外回報至 Sentry |
 
 ## Quartz.NET 的功能
 
@@ -82,7 +82,7 @@
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyQuartz.AppCronSchedule
+dotnet run --project src/GHLearning.QuartzSample.AppCronSchedule
 ```
 
 執行測試不需要外部服務：測試只檢查排程設定而不啟動排程器，並停用 Seq、Sentry 與 OpenTelemetry 匯出。
